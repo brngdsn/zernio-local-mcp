@@ -21,7 +21,7 @@
 - A LinkedIn account must be connected on the Zernio side (OAuth) **before** anything in this MCP works.
 - Connect at [zernio.com](https://zernio.com) → Accounts → Add → LinkedIn.
 - For multi-organization (company page) posting, ensure your LinkedIn user is an **Administrator** or **Direct Sponsored Content Poster** on the page. (Multi-org tool support is roadmap.)
-- Confirm visibility via `zernio.accounts.list` (MCP) or `GET /v1/accounts` (curl).
+- Confirm visibility via `zernio_accounts_list` (MCP) or `GET /v1/accounts` (curl).
 
 ## Cursor / Claude Desktop (host)
 

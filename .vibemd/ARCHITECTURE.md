@@ -17,10 +17,10 @@ thin, stateless wrapper around the Zernio REST API.
             │     zernio-mcp (this repo)   │
             │  ┌────────────────────────┐  │
             │  │ McpServer (sdk)        │  │
-            │  │  ├─ zernio.accounts.list │
-            │  │  ├─ zernio.media.upload_local │
-            │  │  ├─ zernio.linkedin.post │
-            │  │  └─ zernio.posts.get   │  │
+            │  │  ├─ zernio_accounts_list │
+            │  │  ├─ zernio_media_upload_local │
+            │  │  ├─ zernio_linkedin_post │
+            │  │  └─ zernio_posts_get   │  │
             │  └──────────┬─────────────┘  │
             │             │                │
             │  ┌──────────▼─────────────┐  │

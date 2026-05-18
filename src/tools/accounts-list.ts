@@ -63,7 +63,7 @@ export async function runAccountsList(
 }
 
 export const accountsListMeta = {
-  name: "zernio.accounts.list",
+  name: "zernio_accounts_list",
   title: "List Zernio Accounts",
   description:
     "List all connected social accounts visible to your Zernio API key. Optionally filter by platform.",

@@ -7,7 +7,7 @@ import { fail, ok, type ToolResultJson } from "./result.js";
 const LINKEDIN_MAX_CONTENT = 3000;
 
 const mediaItemSchema = z.object({
-  url: z.string().url().describe("Public URL to the media (e.g. from zernio.media.upload_local)."),
+  url: z.string().url().describe("Public URL to the media (e.g. from zernio_media_upload_local)."),
   type: z
     .enum(["image", "video", "document"])
     .describe("Media kind. LinkedIn supports up to 20 images, 1 video, or 1 PDF document per post."),
@@ -18,7 +18,7 @@ export const linkedinPostInputShape = {
   accountId: z
     .string()
     .min(1)
-    .describe("Zernio LinkedIn accountId (from zernio.accounts.list)."),
+    .describe("Zernio LinkedIn accountId (from zernio_accounts_list)."),
   content: z
     .string()
     .max(LINKEDIN_MAX_CONTENT)
@@ -134,7 +134,7 @@ export async function runLinkedinPost(
 }
 
 export const linkedinPostMeta = {
-  name: "zernio.linkedin.post",
+  name: "zernio_linkedin_post",
   title: "Create / Schedule a LinkedIn Post",
   description:
     "Publish or schedule a LinkedIn post (text and/or media) via Zernio. Supports images (up to 20), 1 video, or 1 PDF document. Use 'firstComment' for external links to avoid LinkedIn's reach penalty.",

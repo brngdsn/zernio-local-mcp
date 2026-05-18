@@ -16,10 +16,10 @@ can post to social platforms via natural-language tool calls.
 
 | Tool | Purpose |
 |---|---|
-| `zernio.accounts.list` | Discover connected accounts (optional platform filter). |
-| `zernio.media.upload_local` | Upload a local file (image, video, PDF) to Zernio storage. Returns a `publicUrl`. |
-| `zernio.linkedin.post` | Create or schedule a LinkedIn post. Supports `firstComment`, `disableLinkPreview`. |
-| `zernio.posts.get` | Fetch a post by id to inspect status / publish state. |
+| `zernio_accounts_list` | Discover connected accounts (optional platform filter). |
+| `zernio_media_upload_local` | Upload a local file (image, video, PDF) to Zernio storage. Returns a `publicUrl`. |
+| `zernio_linkedin_post` | Create or schedule a LinkedIn post. Supports `firstComment`, `disableLinkPreview`. |
+| `zernio_posts_get` | Fetch a post by id to inspect status / publish state. |
 
 ## Out of scope for MVP
 
@@ -30,7 +30,7 @@ can post to social platforms via natural-language tool calls.
 
 ## Roadmap
 
-1. Twitter/X, Instagram, TikTok tools — same pattern as `linkedin.post`.
+1. Twitter/X, Instagram, TikTok tools — same pattern as `linkedin_post`.
 2. Multi-org LinkedIn posting (`organizationUrn` in `platformSpecificData`).
 3. Cross-posting tool (one post → multiple platforms).
 4. Optional analytics + inbox tools as needed.

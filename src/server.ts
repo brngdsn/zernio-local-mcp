@@ -36,7 +36,7 @@ export function buildServer(opts: BuildServerOptions): {
     { name: "zernio-mcp", version: "0.1.0" },
     {
       instructions:
-        "Local MCP server wrapping the Zernio API. Start with zernio.accounts.list to discover account ids. To attach local files (images, videos, PDFs) to a LinkedIn post, first call zernio.media.upload_local and pass the returned publicUrl into zernio.linkedin.post's mediaItems.",
+        "Local MCP server wrapping the Zernio API. Start with zernio_accounts_list to discover account ids. To attach local files (images, videos, PDFs) to a LinkedIn post, first call zernio_media_upload_local and pass the returned publicUrl into zernio_linkedin_post's mediaItems.",
     }
   );
 

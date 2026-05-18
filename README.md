@@ -11,10 +11,10 @@ Extension-ready for Twitter/X, Instagram, TikTok, and multi-organization LinkedI
 
 | Tool | Description |
 |---|---|
-| `zernio.accounts.list` | List connected Zernio accounts (optional `platform` filter). |
-| `zernio.media.upload_local` | Upload a local file (JPG/PNG/GIF/WebP/MP4/MOV/WebM/AVI/PDF) and get a public URL. |
-| `zernio.linkedin.post` | Create or schedule a LinkedIn post. Supports media, `firstComment`, `disableLinkPreview`. |
-| `zernio.posts.get` | Fetch a post by id. |
+| `zernio_accounts_list` | List connected Zernio accounts (optional `platform` filter). |
+| `zernio_media_upload_local` | Upload a local file (JPG/PNG/GIF/WebP/MP4/MOV/WebM/AVI/PDF) and get a public URL. |
+| `zernio_linkedin_post` | Create or schedule a LinkedIn post. Supports media, `firstComment`, `disableLinkPreview`. |
+| `zernio_posts_get` | Fetch a post by id. |
 
 ## Prerequisites
 
@@ -85,9 +85,9 @@ Add to your `claude_desktop_config.json` (macOS: `~/Library/Application Support/
 
 ## Example tool flow (LinkedIn PDF post)
 
-1. `zernio.accounts.list { platform: "linkedin" }` → grab `accountId`.
-2. `zernio.media.upload_local { path: "/Users/me/whitepaper.pdf" }` → get `publicUrl`.
-3. `zernio.linkedin.post`
+1. `zernio_accounts_list { platform: "linkedin" }` → grab `accountId`.
+2. `zernio_media_upload_local { path: "/Users/me/whitepaper.pdf" }` → get `publicUrl`.
+3. `zernio_linkedin_post`
    ```json
    {
      "accountId": "...",
@@ -96,7 +96,7 @@ Add to your `claude_desktop_config.json` (macOS: `~/Library/Application Support/
      "scheduledAt": "2026-06-01T13:00:00Z"
    }
    ```
-4. `zernio.posts.get { postId: "..." }` → check status.
+4. `zernio_posts_get { postId: "..." }` → check status.
 
 ## Project docs
 

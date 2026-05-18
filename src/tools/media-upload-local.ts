@@ -51,7 +51,7 @@ export async function runMediaUploadLocal(
 }
 
 export const mediaUploadLocalMeta = {
-  name: "zernio.media.upload_local",
+  name: "zernio_media_upload_local",
   title: "Upload a local file to Zernio",
   description:
     "Upload a local image/video/PDF to Zernio's storage via presigned URL. Returns a publicUrl suitable for use in mediaItems of a post.",

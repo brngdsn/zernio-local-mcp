@@ -39,10 +39,10 @@ describe("MCP server (in-process)", () => {
       const names = tools.map((t) => t.name).sort();
       expect(names).toEqual(
         [
-          "zernio.accounts.list",
-          "zernio.linkedin.post",
-          "zernio.media.upload_local",
-          "zernio.posts.get",
+          "zernio_accounts_list",
+          "zernio_linkedin_post",
+          "zernio_media_upload_local",
+          "zernio_posts_get",
         ].sort()
       );
     } finally {
@@ -50,7 +50,7 @@ describe("MCP server (in-process)", () => {
     }
   });
 
-  it("round-trips zernio.accounts.list and returns LinkedIn account in structuredContent", async () => {
+  it("round-trips zernio_accounts_list and returns LinkedIn account in structuredContent", async () => {
     const fetchMock = vi.fn().mockResolvedValueOnce(
       jsonRes({
         accounts: [
@@ -68,7 +68,7 @@ describe("MCP server (in-process)", () => {
     const { client, close } = await makePair(fetchMock);
     try {
       const res = await client.callTool({
-        name: "zernio.accounts.list",
+        name: "zernio_accounts_list",
         arguments: { platform: "linkedin" },
       });
       expect(res.isError).toBeFalsy();
@@ -85,7 +85,7 @@ describe("MCP server (in-process)", () => {
     const { client, close } = await makePair(fetchMock);
     try {
       const res = await client.callTool({
-        name: "zernio.linkedin.post",
+        name: "zernio_linkedin_post",
         arguments: {
           accountId: "acc1",
           content: "x",

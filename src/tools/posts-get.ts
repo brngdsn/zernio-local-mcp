@@ -3,7 +3,7 @@ import type { ZernioClient } from "../zernio/client.js";
 import { fail, ok, type ToolResultJson } from "./result.js";
 
 export const postsGetInputShape = {
-  postId: z.string().min(1).describe("Zernio post id (returned by zernio.linkedin.post)."),
+  postId: z.string().min(1).describe("Zernio post id (returned by zernio_linkedin_post)."),
 };
 
 const postsGetInput = z.object(postsGetInputShape);
@@ -32,7 +32,7 @@ export async function runPostsGet(
 }
 
 export const postsGetMeta = {
-  name: "zernio.posts.get",
+  name: "zernio_posts_get",
   title: "Get Post by ID",
   description: "Fetch a Zernio post by id to check status, scheduling, or platform URL.",
   inputShape: postsGetInputShape,

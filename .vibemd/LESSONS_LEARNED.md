@@ -1,7 +1,7 @@
 # Lessons Learned
 
 ### [2026-05-17] Zernio `/v1/media/presign` field names disagree with public docs
-**Context:** Building `zernio.media.upload_local` to support PDF / image / video uploads from a local path.
+**Context:** Building `zernio_media_upload_local` to support PDF / image / video uploads from a local path.
 **Symptoms:** `POST /v1/media/presign` with the body shape documented in the Zernio MCP skill file (`{ fileName, fileType }`) returned `HTTP 400 — Missing required fields: filename and contentType`.
 **Root Cause:** The public docs/skill file use `fileName` / `fileType`; the live API actually requires `filename` / `contentType` (and returns `expiresIn: number`, not `expires: <ISO>`).
 **Resolution:** Hit the endpoint with the API-required names; locked the corrected shape into `ZernioClient.presignUpload()` and `PresignResponse` in `types.ts`.
