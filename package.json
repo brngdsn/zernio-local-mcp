@@ -1,13 +1,46 @@
 {
-  "name": "@brnbco/vibe-code",
-  "version": "0.3.0",
-  "main": "src/index.js",
+  "name": "@brnbco/zernio-mcp",
+  "version": "0.1.0",
+  "description": "Local MCP server wrapping the Zernio API (LinkedIn first).",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "zernio-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
     "init:env": "cp env.sample .env",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:int": "ZERNIO_RUN_INT=1 vitest run --config vitest.int.config.ts",
+    "test:e2e": "vitest run src/server.e2e.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "zernio",
+    "linkedin"
+  ],
   "license": "ISC",
-  "description": ""
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "dotenv": "^16.4.5",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.0",
+    "vitest": "^4.0.0"
+  }
 }
