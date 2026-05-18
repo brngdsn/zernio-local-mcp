@@ -54,6 +54,14 @@ export const linkedinPostInputShape = {
     .boolean()
     .optional()
     .describe("Suppress LinkedIn's auto-generated link preview card."),
+  documentTitle: z
+    .string()
+    .min(1)
+    .max(200)
+    .optional()
+    .describe(
+      "Title rendered above the document carousel. LinkedIn requires a title on document/PDF posts; if omitted, Zernio falls back to the media item title and then the filename. Only valid when posting a single document (PDF/PPT/PPTX/DOC/DOCX) — i.e., when mediaItems is exactly one entry with type='document'."
+    ),
 };
 
 const linkedinPostInput = z.object(linkedinPostInputShape);
@@ -75,6 +83,14 @@ function validateMediaShape(mediaItems: MediaItem[] | undefined): void {
   }
 }
 
+function isSingleDocumentPost(mediaItems: MediaItem[] | undefined): boolean {
+  return (
+    mediaItems !== undefined &&
+    mediaItems.length === 1 &&
+    mediaItems[0]!.type === "document"
+  );
+}
+
 export async function runLinkedinPost(
   client: ZernioClient,
   args: LinkedInPostInput
@@ -91,10 +107,19 @@ export async function runLinkedinPost(
     }
     validateMediaShape(args.mediaItems);
 
+    if (args.documentTitle && !isSingleDocumentPost(args.mediaItems)) {
+      throw new Error(
+        "documentTitle is only valid on document/PDF posts (exactly one mediaItem with type='document')."
+      );
+    }
+
     const platformSpecificData: Record<string, unknown> = {};
     if (args.firstComment) platformSpecificData.firstComment = args.firstComment;
     if (args.disableLinkPreview !== undefined) {
       platformSpecificData.disableLinkPreview = args.disableLinkPreview;
+    }
+    if (args.documentTitle) {
+      platformSpecificData.documentTitle = args.documentTitle;
     }
 
     const body: CreatePostBody = {
@@ -137,6 +162,6 @@ export const linkedinPostMeta = {
   name: "zernio_linkedin_post",
   title: "Create / Schedule a LinkedIn Post",
   description:
-    "Publish or schedule a LinkedIn post (text and/or media) via Zernio. Supports images (up to 20), 1 video, or 1 PDF document. Use 'firstComment' for external links to avoid LinkedIn's reach penalty.",
+    "Publish or schedule a LinkedIn post via Zernio. Modes: (1) text-only, (2) multi-image grid (up to 20 images, NOT a swipeable carousel), (3) single video, (4) single document/PDF — which is LinkedIn's native swipeable carousel surface (PDF, PPT, PPTX, DOC, DOCX up to 100MB / 300 pages). For 'a 3-image LinkedIn carousel', upload a 3-page PDF as a single mediaItem with type='document' and set documentTitle. Use 'firstComment' for external links to avoid LinkedIn's reach penalty.",
   inputShape: linkedinPostInputShape,
 };

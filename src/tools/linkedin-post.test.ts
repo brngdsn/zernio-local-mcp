@@ -162,4 +162,58 @@ describe("runLinkedinPost", () => {
       { url: "https://media.zernio.com/x.pdf", type: "document" },
     ]);
   });
+
+  it("forwards documentTitle as platformSpecificData on a single-document post", async () => {
+    fetchMock.mockResolvedValueOnce(makeRes({ post: { _id: "p6" } }));
+    const res = await runLinkedinPost(client, {
+      accountId: "acc1",
+      content: "Swipe through →",
+      mediaItems: [{ url: "https://media.zernio.com/carousel.pdf", type: "document" }],
+      documentTitle: "5 Lessons From Q1",
+    });
+    expect(res.isError).toBeFalsy();
+    const sentBody = JSON.parse(fetchMock.mock.calls[0]![1]!.body as string);
+    expect(sentBody.platforms[0].platformSpecificData).toEqual({
+      documentTitle: "5 Lessons From Q1",
+    });
+  });
+
+  it("rejects documentTitle on an image post", async () => {
+    const res = await runLinkedinPost(client, {
+      accountId: "acc1",
+      content: "x",
+      mediaItems: [{ url: "https://x/a.jpg", type: "image" }],
+      documentTitle: "Should fail",
+    });
+    expect(res.isError).toBe(true);
+    expect(res.content[0]!.text).toMatch(/documentTitle is only valid on document/);
+  });
+
+  it("rejects documentTitle on a text-only post", async () => {
+    const res = await runLinkedinPost(client, {
+      accountId: "acc1",
+      content: "just text",
+      documentTitle: "no doc here",
+    });
+    expect(res.isError).toBe(true);
+    expect(res.content[0]!.text).toMatch(/documentTitle is only valid on document/);
+  });
+
+  it("merges documentTitle with firstComment + disableLinkPreview on a document post", async () => {
+    fetchMock.mockResolvedValueOnce(makeRes({ post: { _id: "p7" } }));
+    await runLinkedinPost(client, {
+      accountId: "acc1",
+      content: "Swipe through →",
+      mediaItems: [{ url: "https://media.zernio.com/carousel.pdf", type: "document" }],
+      documentTitle: "5 Lessons From Q1",
+      firstComment: "Full deck: https://example.com/q1",
+      disableLinkPreview: true,
+    });
+    const sentBody = JSON.parse(fetchMock.mock.calls[0]![1]!.body as string);
+    expect(sentBody.platforms[0].platformSpecificData).toEqual({
+      documentTitle: "5 Lessons From Q1",
+      firstComment: "Full deck: https://example.com/q1",
+      disableLinkPreview: true,
+    });
+  });
 });
